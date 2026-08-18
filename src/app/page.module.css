@@ -1,0 +1,312 @@
+.pageContainer {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Background Blobs for the entire page */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+  animation: pulse-glow 10s infinite alternate var(--ease-out-expo);
+}
+
+.blob1 {
+  top: -10%;
+  right: -5%;
+  width: 600px;
+  height: 600px;
+  background: rgba(212, 175, 55, 0.25);
+}
+
+.blob2 {
+  bottom: -20%;
+  left: -10%;
+  width: 800px;
+  height: 800px;
+  background: rgba(0, 33, 71, 0.35);
+  animation-delay: -5s;
+}
+
+/* Core Content Wrapper */
+.contentWrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* Header Text (Awwwards Style) */
+.headerText {
+  text-align: center;
+  margin-top: -3rem; /* Shifts the logo and title up slightly */
+  margin-bottom: 2rem; /* Reduced from 4rem */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.logoWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 0.5rem; /* Reduced from 1.5rem */
+  width: 100%;
+}
+
+.headerText h1 {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem; /* Reduced from 1rem */
+}
+
+.headerText p {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Role Selection Grid */
+.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.roleCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.5s var(--spring-bouncy);
+}
+
+.roleCard:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--glass-border-strong);
+  background: var(--glass-bg-hover);
+}
+
+.roleIcon {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-md);
+  color: var(--brand-primary);
+}
+
+.roleCard h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.roleCard p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* Split Screen Login Mode */
+.loginModeContainer {
+  display: flex;
+  width: 100%;
+  max-width: 1100px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  min-height: 600px;
+}
+
+.loginBranding {
+  flex: 1;
+  background: linear-gradient(135deg, var(--brand-primary-dark) 0%, var(--brand-primary) 100%);
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.loginBranding::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at top right, rgba(212,175,55,0.2), transparent 50%);
+}
+
+.brandLogo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  font-size: 2.5rem;
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 800;
+  color: var(--brand-accent);
+  margin-top: 2rem; /* Give it some breathing room from the top */
+}
+
+.brandMessage h2 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.brandMessage p {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  max-width: 80%;
+}
+
+.loginFormSection {
+  flex: 1;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--bg-secondary);
+}
+
+/* LoginForm Components Styles (Passed down) */
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem; /* Increased spacing between form fields */
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem; /* Increased spacing between label and input */
+}
+
+.label {
+  font-size: 0.95rem; /* Slightly larger label */
+  font-weight: 700; /* Bolder label */
+  color: var(--text-primary);
+  margin-left: 0.5rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 1.25rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.inputWithIcon {
+  padding-left: 3.25rem !important; /* Make room for the absolute icon */
+}
+
+/* When input is focused, color the adjacent icon */
+.inputWithIcon:focus + .inputIcon,
+.inputWrapper:focus-within .inputIcon {
+  color: var(--brand-primary);
+}
+
+.submitBtn {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 1.15rem;
+  font-size: 1.05rem;
+  border-radius: var(--radius-lg); /* Slightly more squircle for the big button */
+}
+
+.backBtn {
+  align-self: flex-start;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.backBtn:hover {
+  background: var(--bg-secondary);
+  color: var(--brand-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.loginHeader {
+  margin-bottom: 2.5rem;
+}
+
+.loginHeader h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.loginHeader p {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .loginModeContainer {
+    flex-direction: column;
+  }
+  .loginBranding {
+    display: none;
+  }
+  .loginFormSection {
+    padding: 2.5rem;
+  }
+}

@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  ADVISOR
+  ADMIN
+}
+
+enum CourseType {
+  CORE
+  ELECTIVE
+}
+
+enum RegistrationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  studentId String?  @unique // e.g., 10123456 (Nullable for admins/advisors)
+  name      String
+  password  String   // In a real app, this should be hashed
+  role      Role     @default(STUDENT)
+  level     Int?     // e.g., 100, 200, 300, 400 (relevant for students)
+  program   String?  @default("BSc Computer Science") // Academic program
+
+  // Relationships
+  advisorId String?
+  advisor   User?    @relation("AdvisorStudents", fields: [advisorId], references: [id])
+  students  User[]   @relation("AdvisorStudents")
+  
+  registrations Registration[]
+  coursesTaught Course[]       @relation("LecturerCourses")
+}
+
+model Course {
+  id          String     @id @default(uuid())
+  code        String     @unique // e.g., CSCD 201
+  title       String
+  credits     Int
+  level       Int        // e.g., 100, 200, 300, 400
+  type        CourseType // CORE or ELECTIVE
+  program     String     @default("BSc Computer Science") // Academic program
+  semester    Int        @default(1) // 1 for First Semester, 2 for Second Semester
+
+  lecturerId  String?
+  lecturer    User?      @relation("LecturerCourses", fields: [lecturerId], references: [id])
+
+  registrations Registration[]
+}
+
+model Registration {
+  id         String             @id @default(uuid())
+  semester   String             // e.g., "First Semester 2026/2027"
+  status     RegistrationStatus @default(PENDING)
+  createdAt  DateTime           @default(now())
+
+  // Relationships
+  studentId  String
+  student    User               @relation(fields: [studentId], references: [id])
+  courseId   String
+  course     Course             @relation(fields: [courseId], references: [id])
+
+  @@unique([studentId, courseId, semester]) // Prevent duplicate registration for the same course in a semester
+}
+
+model SystemSettings {
+  id                    String  @id @default("global")
+  registrationOpen      Boolean @default(true)
+  advisorApprovalsOpen  Boolean @default(true)
+  activeSemester        String  @default("First Semester 2026/2027")
+  maxCreditsPerSemester Int     @default(21)
+}
+
+enum LogType {
+  APPROVAL
+  REGISTRATION
+  USER
+  SETTINGS
+  SECURITY
+}
+
+model ActivityLog {
+  id        String   @id @default(uuid())
+  type      LogType
+  user      String   // The name of the user who performed the action
+  target    String   // What was affected (e.g. course code, setting name)
+  action    String   // Description of the action
+  createdAt DateTime @default(now())
+}

@@ -1,7 +1,7 @@
 'use client'
 
 import { useTransition, useState } from 'react'
-import { approveCourse, rejectCourse } from '../actions/advisor'
+import { approveCourse, rejectCourse } from '@/actions/advisor'
 import { CheckCircle, XCircle } from 'lucide-react'
 
 // Define the type shapes expected by this component

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { User, Lock, LogIn } from 'lucide-react'
-import { login } from '../actions/auth'
+import { login } from '@/actions/auth'
 
 export default function LoginForm({ styles, role }: { styles: any, role?: string | null }) {
   const [error, setError] = useState<string | null>(null)

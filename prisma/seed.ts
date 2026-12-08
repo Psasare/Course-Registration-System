@@ -10,7 +10,7 @@ async function main() {
   await prisma.user.deleteMany()
 
   // 1. Create Default Admin & Advisors (Lecturers)
-  const admin = await prisma.user.create({
+  await prisma.user.create({
     data: {
       studentId: 'admin1',
       name: 'System Administrator',

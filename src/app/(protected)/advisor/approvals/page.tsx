@@ -2,7 +2,7 @@ import prisma from '@/lib/prisma'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import styles from '../../layout.module.css'
-import AdvisorStudentCard from '../../../components/AdvisorStudentCard'
+import AdvisorStudentCard from '@/components/advisor/AdvisorStudentCard'
 
 export default async function CourseApprovalsPage() {
   const cookieStore = await cookies()

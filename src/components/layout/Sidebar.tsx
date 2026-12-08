@@ -4,9 +4,9 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { logout } from '../actions/auth'
-import { LayoutDashboard, Settings, Activity, BookOpen, GraduationCap, Users, LogOut, Menu, X, ChevronRight } from 'lucide-react'
-import styles from '../(protected)/layout.module.css'
+import { logout } from '@/actions/auth'
+import { LayoutDashboard, Settings, Activity, BookOpen, GraduationCap, Users, LogOut, Menu, X } from 'lucide-react'
+import styles from '@/app/(protected)/layout.module.css'
 import ThemeToggle from './ThemeToggle'
 
 export default function Sidebar({ user }: { user: any }) {

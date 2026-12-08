@@ -1,10 +1,10 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { createUser, deleteUser } from '../actions/user'
-import { updateUser } from '../actions/admin'
+import { createUser, deleteUser } from '@/actions/user'
+import { updateUser } from '@/actions/admin'
 import { Trash2, UserPlus, Edit2, X } from 'lucide-react'
-import AnimatedDropdown from './AnimatedDropdown'
+import AnimatedDropdown from '@/components/ui/AnimatedDropdown'
 
 type User = {
   id: string

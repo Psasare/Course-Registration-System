@@ -2,7 +2,7 @@ import prisma from '@/lib/prisma'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { CheckCircle2, Clock, XCircle } from 'lucide-react'
-import PrintButton from '../../../components/PrintButton'
+import PrintButton from '@/components/ui/PrintButton'
 
 export default async function AcademicRecordsPage() {
   const cookieStore = await cookies()

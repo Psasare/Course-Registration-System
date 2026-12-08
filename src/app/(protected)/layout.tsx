@@ -1,7 +1,7 @@
 import { cookies } from 'next/headers'
 import prisma from '@/lib/prisma'
 import { redirect } from 'next/navigation'
-import Sidebar from '../components/Sidebar'
+import Sidebar from '@/components/layout/Sidebar'
 import styles from './layout.module.css'
 
 export default async function ProtectedLayout({

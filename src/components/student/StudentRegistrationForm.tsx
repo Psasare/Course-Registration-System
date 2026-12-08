@@ -2,9 +2,9 @@
 
 import { useState, useTransition } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
-import { submitRegistration, dropRegistration } from '../actions/registration'
+import { submitRegistration, dropRegistration } from '@/actions/registration'
 import { Trash2 } from 'lucide-react'
-import AnimatedDropdown from './AnimatedDropdown'
+import AnimatedDropdown from '@/components/ui/AnimatedDropdown'
 
 type Course = {
   id: string

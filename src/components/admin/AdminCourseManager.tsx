@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { createCourse, deleteCourse } from "../actions/admin";
+import { createCourse, deleteCourse } from "@/actions/admin";
 import { Trash2, Plus, X } from "lucide-react";
-import AnimatedDropdown from "./AnimatedDropdown";
+import AnimatedDropdown from "@/components/ui/AnimatedDropdown";
 
 type Course = {
   id: string;

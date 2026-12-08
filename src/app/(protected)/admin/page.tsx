@@ -2,9 +2,7 @@ import prisma from '@/lib/prisma'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import styles from '../layout.module.css'
-import AdminCourseManager from '../../components/AdminCourseManager'
-import AdminUserManager from '../../components/AdminUserManager'
-import AdminTabs from '../../components/AdminTabs'
+import AdminTabs from '@/components/admin/AdminTabs'
 
 export default async function AdminDashboard() {
   const cookieStore = await cookies()

@@ -1,9 +1,9 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { updateSettings } from '../actions/settings'
+import { updateSettings } from '@/actions/settings'
 import { Save } from 'lucide-react'
-import AnimatedDropdown from './AnimatedDropdown'
+import AnimatedDropdown from '@/components/ui/AnimatedDropdown'
 
 type Settings = {
   registrationOpen: boolean

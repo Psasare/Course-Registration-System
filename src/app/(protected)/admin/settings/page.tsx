@@ -2,7 +2,7 @@ import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import prisma from '@/lib/prisma'
 import styles from '../../layout.module.css'
-import SettingsForm from '../../../components/SettingsForm'
+import SettingsForm from '@/components/admin/SettingsForm'
 
 export default async function SystemSettingsPage() {
   const cookieStore = await cookies()

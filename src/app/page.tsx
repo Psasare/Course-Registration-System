@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { GraduationCap, UserCheck, Settings } from 'lucide-react'
-import LoginForm from './components/LoginForm'
+import LoginForm from '@/components/auth/LoginForm'
 import styles from './page.module.css'
 
 type Role = 'Student' | 'Advisor' | 'Admin' | null

@@ -2,7 +2,7 @@ import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import prisma from '@/lib/prisma'
 import styles from '../../layout.module.css'
-import { AlertTriangle, UserPlus, BookOpen, CheckCircle, Settings, ShieldAlert } from 'lucide-react'
+import { UserPlus, BookOpen, CheckCircle, Settings, ShieldAlert } from 'lucide-react'
 
 export default async function ActivityLogsPage() {
   const cookieStore = await cookies()
